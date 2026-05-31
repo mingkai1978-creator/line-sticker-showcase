@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿足的上班日常 - LINE 圖貼展示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .info-bar {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-item strong {
+            font-weight: 600;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .sticker-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sticker-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .sticker-image {
+            width: 100%;
+            height: 300px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .sticker-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .sticker-card:hover .sticker-image img {
+            transform: scale(1.05);
+        }
+
+        .sticker-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sticker-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .sticker-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .sticker-text {
+            font-size: 0.95em;
+            color: #666;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .sticker-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-view:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-download {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .btn-download:hover {
+            background: #e8e8e8;
+            border-color: #999;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid rgba(255,255,255,0.3);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .gallery-section {
+            margin-bottom: 50px;
+        }
+
+        footer {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .copyright {
+            font-size: 0.9em;
+            opacity: 0.7;
+            margin-top: 15px;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .info-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐢 阿足的上班日常</h1>
+            <p>蘇卡達烏龜辦公室生活 LINE 圖貼展示</p>
+            <div class="info-bar">
+                <div class="info-item">
+                    <strong>創作者：</strong> Marco Cheng
+                </div>
+                <div class="info-item">
+                    <strong>公司：</strong> Manus AI Creative Studio
+                </div>
+                <div class="info-item">
+                    <strong>圖貼數：</strong> 16 張
+                </div>
+                <div class="info-item">
+                    <strong>風格：</strong> Nano Banana 可愛風格
+                </div>
+            </div>
+        </header>
+
+        <!-- 職場互動 -->
+        <div class="gallery-section">
+            <h2 class="section-title">💼 職場互動</h2>
+            <div class="gallery">
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/SjpYxhHkPxRvhxAQ.png" alt="辛苦了">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">01</span>
+                        <div class="sticker-title">辛苦了</div>
+                        <div class="sticker-text">辛苦了（才不辛苦）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/SjpYxhHkPxRvhxAQ.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/SjpYxhHkPxRvhxAQ.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/sNAhydfJtdHMGaKI.png" alt="有新挑戰耶">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">02</span>
+                        <div class="sticker-title">有新挑戰耶</div>
+                        <div class="sticker-text">有新挑戰耶！（阿足：不要）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/sNAhydfJtdHMGaKI.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/sNAhydfJtdHMGaKI.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/WMzumRvQGIQuSQfG.png" alt="週一早安">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">03</span>
+                        <div class="sticker-title">週一早安</div>
+                        <div class="sticker-text">週一早安！（阿足：不安）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/WMzumRvQGIQuSQfG.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/WMzumRvQGIQuSQfG.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/uALpSzUgkNCGbais.png" alt="今天也要加油">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">04</span>
+                        <div class="sticker-title">今天也要加油</div>
+                        <div class="sticker-text">今天也要加油！（阿足：……）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/uALpSzUgkNCGbais.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/uALpSzUgkNCGbais.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 工作狀態 -->
+        <div class="gallery-section">
+            <h2 class="section-title">😴 工作狀態</h2>
+            <div class="gallery">
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/rFUdWLPuuYUYTQuI.png" alt="你寫信告訴我">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">05</span>
+                        <div class="sticker-title">你寫信告訴我</div>
+                        <div class="sticker-text">你寫信告訴我…海是什麼顏色</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/rFUdWLPuuYUYTQuI.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/rFUdWLPuuYUYTQuI.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/pmSVlnTYpyKqCOVX.png" alt="我再改一下">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">06</span>
+                        <div class="sticker-title">我再改一下</div>
+                        <div class="sticker-text">我再改一下（改到什麼時候）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/pmSVlnTYpyKqCOVX.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/pmSVlnTYpyKqCOVX.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/eDzmVmQYuLwGdvWy.png" alt="累了">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">07</span>
+                        <div class="sticker-title">累了</div>
+                        <div class="sticker-text">累了</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/eDzmVmQYuLwGdvWy.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/eDzmVmQYuLwGdvWy.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/MjdIDOjeAjeJQzQq.png" alt="先這樣">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">08</span>
+                        <div class="sticker-title">先這樣</div>
+                        <div class="sticker-text">先這樣（早就該走了）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/MjdIDOjeAjeJQzQq.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/MjdIDOjeAjeJQzQq.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 職場應對 -->
+        <div class="gallery-section">
+            <h2 class="section-title">💬 職場應對</h2>
+            <div class="gallery">
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/HVdYtSgFJfFexZgs.png" alt="不想上班">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">09</span>
+                        <div class="sticker-title">不想上班</div>
+                        <div class="sticker-text">不想上班（但沒辦法）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/HVdYtSgFJfFexZgs.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/HVdYtSgFJfFexZgs.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/onYZtTovENDZcjpI.png" alt="好的我確認">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">10</span>
+                        <div class="sticker-title">好的我確認</div>
+                        <div class="sticker-text">好的我確認（完全沒在聽）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/onYZtTovENDZcjpI.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/onYZtTovENDZcjpI.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/HkOMIukgwNTFyKtc.png" alt="我來負責">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">11</span>
+                        <div class="sticker-title">我來負責</div>
+                        <div class="sticker-text">我來負責（為何是我）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/HkOMIukgwNTFyKtc.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/HkOMIukgwNTFyKtc.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/RuofNKSDtVMOMQdX.png" alt="好的沒問題">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">12</span>
+                        <div class="sticker-title">好的沒問題</div>
+                        <div class="sticker-text">好的沒問題（根本有一百個問題）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/RuofNKSDtVMOMQdX.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/RuofNKSDtVMOMQdX.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/LjpgTWCmEVxwylje.png" alt="收到謝謝">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">13</span>
+                        <div class="sticker-title">收到謝謝</div>
+                        <div class="sticker-text">收到謝謝（你傳這幹嗆）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/LjpgTWCmEVxwylje.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/LjpgTWCmEVxwylje.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/ikebzVEvGfAKKymi.png" alt="你說得對">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">14</span>
+                        <div class="sticker-title">你說得對</div>
+                        <div class="sticker-text">你說得對（你說什麼都對）</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/ikebzVEvGfAKKymi.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/ikebzVEvGfAKKymi.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 內心獨白 -->
+        <div class="gallery-section">
+            <h2 class="section-title">💭 內心獨白</h2>
+            <div class="gallery">
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/TFifMCdQWLjSbUPl.png" alt="社畜內心話">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">15</span>
+                        <div class="sticker-title">社畜內心話</div>
+                        <div class="sticker-text">社畜內心話</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/TFifMCdQWLjSbUPl.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/TFifMCdQWLjSbUPl.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sticker-card">
+                    <div class="sticker-image">
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/YXGyPyZLCsJMTJPx.png" alt="禮貌上班內心發瘋">
+                    </div>
+                    <div class="sticker-info">
+                        <span class="sticker-number">16</span>
+                        <div class="sticker-title">禮貌上班內心發瘋</div>
+                        <div class="sticker-text">禮貌上班，內心發瘋</div>
+                        <div class="sticker-actions">
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/YXGyPyZLCsJMTJPx.png" target="_blank" class="btn btn-view">👁️ 查看</a>
+                            <a href="https://files.manuscdn.com/user_upload_by_module/session_file/310519663413622424/YXGyPyZLCsJMTJPx.png" download class="btn btn-download">⬇️ 下載</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>🐢 阿足的上班日常 - LINE 圖貼展示</strong></p>
+            <p>創作者：Marco Cheng | 公司：Manus AI Creative Studio</p>
+            <p>風格：Nano Banana 可愛風格 | 圖貼張數：16 張靜態圖貼</p>
+            <div class="copyright">
+                <p>© 2026 Manus AI Creative Studio. All rights reserved.</p>
+                <p>Created on May 31, 2026</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
